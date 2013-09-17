@@ -1,0 +1,5 @@
+# Waiting
+
+A log of everything that happened while we waited.
+
+- 2013-09-17: GTA V is out. Starting the GTA VI PC port now, to save time.
