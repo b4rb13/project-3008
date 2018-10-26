@@ -4,3 +4,4 @@ A log of everything that happened while we waited.
 
 - 2013-09-17: GTA V is out. Starting the GTA VI PC port now, to save time.
 - 2015-04-14: GTA V reaches PC, 19 months after consoles. Noted.
+- 2018-10-26: Red Dead Redemption 2 is out on consoles. PC players: first time?
