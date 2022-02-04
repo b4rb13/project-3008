@@ -6,3 +6,4 @@ A log of everything that happened while we waited.
 - 2015-04-14: GTA V reaches PC, 19 months after consoles. Noted.
 - 2018-10-26: Red Dead Redemption 2 is out on consoles. PC players: first time?
 - 2019-11-05: Red Dead Redemption 2 reaches PC, about a year later. Pattern detected.
+- 2022-02-04: Rockstar confirms the next GTA is in development. Keep porting.
