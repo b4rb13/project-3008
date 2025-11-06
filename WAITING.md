@@ -10,3 +10,4 @@ A log of everything that happened while we waited.
 - 2023-12-04: Trailer 1. Watched it 41 times. Back to work.
 - 2025-05-02: Delayed to May 26, 2026. Fine. More time to port.
 - 2025-05-06: Trailer 2. Our build: black screen. Same energy.
+- 2025-11-06: Delayed again, to November 19, 2026. We're used to it.
