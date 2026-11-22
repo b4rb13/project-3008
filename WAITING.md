@@ -13,3 +13,4 @@ A log of everything that happened while we waited.
 - 2025-11-06: Delayed again, to November 19, 2026. We're used to it.
 - 2026-11-19: GTA VI is out on PS5 and Xbox Series X|S. Not on PC. Obviously.
 - 2026-11-21: It boots!!!
+- 2026-11-22: 5 FPS. Let's go.
