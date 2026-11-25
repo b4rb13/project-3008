@@ -15,3 +15,4 @@ A log of everything that happened while we waited.
 - 2026-11-21: It boots!!!
 - 2026-11-22: 5 FPS. Let's go.
 - 2026-11-24: 3,007 repositories taken down. We're fine. We're fine.
+- 2026-11-25: Wrote the lawyers a letter. It's very polite.
