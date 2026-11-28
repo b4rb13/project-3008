@@ -35,5 +35,5 @@ step "Checking for lawyers" "one nearby"
 step "Asking Take-Two for permission" "no reply"
 printf '\n  %sBuild complete. Output: 0 bytes.%s\n' "$bold" "$reset"
 printf '  There was nothing to build. There never is.\n\n'
-printf '  The installer runs in your browser:  https://project-3008.vercel.app\n'
+printf '  The installer runs in your browser:  https://www.fork3008.dev\n'
 printf '  Or run it locally:                   npx serve site\n\n'

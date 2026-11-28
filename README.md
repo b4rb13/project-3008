@@ -11,7 +11,7 @@
 [![lawyers](https://img.shields.io/badge/lawyers-3%2C007-red)](LEGAL.md)
 [![size on disk](https://img.shields.io/badge/size%20on%20disk-0%20bytes-blue)](#whats-in-the-box)
 
-**[Run the installer in your browser](https://project-3008.vercel.app)**
+**[Run the installer in your browser](https://www.fork3008.dev)**
 
 </div>
 
