@@ -1,0 +1,3 @@
+# Crawlers welcome. There's nothing to pirate here, either.
+User-agent: *
+Allow: /

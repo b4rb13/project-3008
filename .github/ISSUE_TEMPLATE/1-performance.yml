@@ -1,0 +1,47 @@
+name: Performance problem
+description: The game runs at 5 FPS.
+title: "[5 FPS] "
+labels: ["authentic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a performance problem. Quick check before you start: is the game running at 5 FPS? Then it's working.
+  - type: dropdown
+    id: fps
+    attributes:
+      label: What frame rate are you seeing?
+      options:
+        - "5"
+        - "Also 5"
+        - "5, but it felt like 4"
+        - "Something else (please explain how)"
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: Graphics card
+      options:
+        - GeForce RTX 5090
+        - Radeon RX 9070 XT
+        - Integrated graphics
+        - A Mac
+        - A potato
+        - A PS5 taped to a PC
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: It ran at 5 FPS.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have tried turning it off and on again.
+          required: true
+        - label: I haven't attached any game files, because there are none, and I never would.
+          required: true

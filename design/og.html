@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Source for site/og.png (1200x630). Regenerate with scripts/render-og.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../site/assets/css/retro.css">
+<link rel="stylesheet" href="../site/assets/css/installer.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { display: block; position: relative; }
+  .setup-title { position: absolute; left: 0; top: 0; padding: 40px 56px; }
+  .setup-title h1 { font-size: 84px; text-shadow: 6px 6px 0 #000; }
+  .setup-title p { display: block !important; font-size: 28px; margin-top: 12px; }
+  .og-install { left: 56px; top: 250px; transform: none; width: 700px; }
+  .og-install .window-body { background: var(--face); }
+  .og-install .page-content { padding: 18px 22px 20px; }
+  .og-install .install-action { font-size: 17px; }
+  .og-install .install-file { font-size: 14px; }
+  .og-install .progress { height: 30px; }
+  .og-install .install-meta { font-size: 16px; }
+  .og-dialog { left: auto; right: 56px; top: auto; bottom: 46px; transform: none; width: 520px; }
+  .og-dialog .dialog-body { font-size: 18px; padding: 20px 18px 10px; }
+  .og-dialog .dialog-body .icon { width: 40px; height: 40px; }
+  .og-dialog button { font-size: 16px; padding: 7px 14px; min-height: 30px; }
+  .title-bar { height: 26px; font-size: 15px; }
+</style>
+</head>
+<body>
+  <header class="setup-title">
+    <h1>Project 3008 Setup</h1>
+    <p>Take-Two took down 3,007 forks. This is the one they missed.</p>
+  </header>
+
+  <section class="window og-install active">
+    <div class="title-bar">
+      <svg class="title-icon" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#0a246a"/><rect x="2" y="2" width="12" height="12" fill="#1c3f9e"/><rect x="4" y="1" width="8" height="5" fill="#c8c8c8"/><rect x="9" y="2" width="2" height="3" fill="#0a246a"/><rect x="3" y="8" width="10" height="6" fill="#fff"/></svg>
+      <span class="title-text">Project 3008 Setup</span>
+    </div>
+    <div class="window-body">
+      <div class="page-content">
+        <p class="install-action">Registering delay.dll…</p>
+        <p class="install-file">C:\Program Files\Definitely Legal\Project 3008\bin\delay.dll</p>
+        <div class="progress sunken"><div class="progress-fill" style="width: 638px"></div></div>
+        <p class="install-meta"><span>99%</span><span>Time remaining: Any moment now</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="window dialog og-dialog active">
+    <div class="title-bar">
+      <svg class="title-icon" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#0a246a"/><rect x="2" y="2" width="12" height="12" fill="#1c3f9e"/><rect x="4" y="1" width="8" height="5" fill="#c8c8c8"/><rect x="9" y="2" width="2" height="3" fill="#0a246a"/><rect x="3" y="8" width="10" height="6" fill="#fff"/></svg>
+      <span class="title-text">Project 3008 Setup</span>
+    </div>
+    <div class="window-body">
+      <div class="dialog-body">
+        <svg class="icon" viewBox="0 0 32 32"><path d="M16 2.5 30.5 28.5h-29z" fill="#ffd400" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><rect x="14.4" y="10" width="3.2" height="11" fill="#000"/><rect x="14.4" y="23" width="3.2" height="3.2" fill="#000"/></svg>
+        <div class="dialog-text">
+          <p>Out of respect for the source material, the final 1% has been delayed to Fall 2027.</p>
+        </div>
+      </div>
+      <div class="dialog-buttons">
+        <button class="default">Wait for Fall 2027</button>
+        <button>Launch anyway</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

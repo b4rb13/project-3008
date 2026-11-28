@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Where is the download?
+    url: https://project3008.example/download
+    about: Click here. It's the fastest way to find out.
+  - name: Press
+    url: https://project3008.example/press
+    about: Press kit, screenshots and ten secrets you're allowed to mention.

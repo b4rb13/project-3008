@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement. (Not the download.)
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: related
+    attributes:
+      label: Is your idea related to the release date?
+      options:
+        - "Yes"
+        - "Also yes"
+        - "No, it's about the frame rate"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: original
+    attributes:
+      label: Originality
+      options:
+        - label: My idea doesn't involve anything from the actual game.
+          required: true

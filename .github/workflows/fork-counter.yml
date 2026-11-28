@@ -1,0 +1,66 @@
+# Counts forks. At 3,008 the port gets a performance update: 6 FPS.
+# Updates the README counter and site/status.json, which the installer reads.
+name: Fork counter
+
+on:
+  fork:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fork-counter
+  cancel-in-progress: true
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update the counter
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const GOAL = 3008;
+            const { data } = await github.rest.repos.get(context.repo);
+            const forks = data.forks_count;
+            const stars = data.stargazers_count;
+            const fps = forks >= GOAL ? 6 : 5;
+            const pct = Math.min(100, Math.floor((forks / GOAL) * 100));
+            const filled = Math.round(pct / 5);
+            const bar = "█".repeat(filled) + "░".repeat(20 - filled);
+            const n = forks.toLocaleString("en-US");
+
+            const lines = forks >= GOAL
+              ? [`**Forks: ${n} / 3,008. Community goal reached.**`, "", "The port now runs at **6 FPS**. That's a 20% improvement. You did this.", "", "`[" + bar + "] 100%`"]
+              : [`**Forks: ${n} / 3,008.** When this repo reaches 3,008 forks, the port gets a performance update: 6 FPS.`, "", "`[" + bar + "] " + pct + "%`"];
+
+            const readme = fs.readFileSync("README.md", "utf8");
+            const nextReadme = readme.replace(
+              /<!-- FORK-COUNTER:START -->[\s\S]*?<!-- FORK-COUNTER:END -->/,
+              `<!-- FORK-COUNTER:START -->\n${lines.join("\n")}\n<!-- FORK-COUNTER:END -->`
+            );
+
+            const statusPath = "site/status.json";
+            const status = JSON.parse(fs.readFileSync(statusPath, "utf8"));
+            if (nextReadme === readme && status.forks === forks && status.fps === fps) {
+              core.info(`No change (${forks} forks).`);
+              return;
+            }
+            fs.writeFileSync("README.md", nextReadme);
+            fs.writeFileSync(statusPath, JSON.stringify({ ...status, fps, forks, stars, goal: GOAL, updated: new Date().toISOString() }, null, 2) + "\n");
+            core.exportVariable("COUNTER_CHANGED", "1");
+
+      - name: Commit
+        if: env.COUNTER_CHANGED == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md site/status.json
+          git commit -m "Fork counter: $(jq -r .forks site/status.json) / 3,008"
+          git push

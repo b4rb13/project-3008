@@ -1,0 +1,66 @@
+# Answers new issues. Mostly, it answers "where is the download?"
+name: Issue bot
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const text = `${issue.title}\n${issue.body || ""}`.toLowerCase();
+            const labels = (issue.labels || []).map((l) => l.name);
+            const site = "https://project3008.example";
+            const legal = `${context.payload.repository.html_url}/blob/HEAD/LEGAL.md`;
+
+            const COLORS = { patience: "fbca04", authentic: "ffd400", legal: "b60205", delayed: "0a246a" };
+            let reply;
+            let label;
+            let close = false;
+
+            if (labels.includes("legal")) {
+              label = "legal";
+              reply = [
+                "Welcome! Your billable hours have been noted.",
+                "",
+                `If you haven't already, please read [LEGAL.md](${legal}). It lists every file in this repository and why none of them are yours. There's a chair.`,
+              ].join("\n");
+            } else if (/download|link|crack|torrent|repack|mega\.nz|mediafire|\.exe|\bfree\b|where (is|are|can)/.test(text)) {
+              label = "patience";
+              close = true;
+              reply = [
+                `Hi @${issue.user.login}, thanks for asking.`,
+                "",
+                "There is no download. There was never a download.",
+                "",
+                `There is, however, a page about it: ${site}/download`,
+                "",
+                "Closing as not planned, like the PC version.",
+              ].join("\n");
+            } else if (/fps|lag|slow|stutter|performance|frame/.test(text)) {
+              label = "authentic";
+              reply = "Thanks for the report. We reproduced it: the game runs at 5 FPS. This is working as intended, so we've labeled it `authentic`.";
+            } else {
+              label = "delayed";
+              reply = "Thanks for opening an issue! It has been added to the backlog and delayed to Fall 2027.";
+            }
+
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: label });
+            } catch {
+              await github.rest.issues.createLabel({ owner, repo, name: label, color: COLORS[label] });
+            }
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: reply });
+            await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [label] });
+            if (close) {
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: "closed", state_reason: "not_planned" });
+            }
