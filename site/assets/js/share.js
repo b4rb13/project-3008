@@ -52,7 +52,9 @@ export function drawCard(r) {
 
   c.font = `24px ${UI}`;
   c.fillStyle = "#ffffff";
-  c.fillText("99%. Out of respect for the source material, the final 1% has been delayed to Fall 2027.", 80, 470);
+  c.fillText(r.pcAnnounced
+    ? "99%. The official PC version has been announced. Our final 1% is now 100% obsolete."
+    : "99%. Out of respect for the source material, the final 1% has been delayed to Fall 2027.", 80, 470);
 
   const stats = [["Secrets found", `${r.found} of ${r.total}`], ["Frame rate", `${r.fps} FPS`], ["Status", "Still on PS5"]];
   stats.forEach(([k, v], i) => {

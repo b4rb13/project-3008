@@ -2,7 +2,7 @@
 // Cheat codes, the Konami code, secret words, tab switching, reloading,
 // idling, the console, the address bar and printing. All of it local.
 
-import { TIMESCALE, scaled, say, getStatus } from "./core.js";
+import { TIMESCALE, CLIP, scaled, say, getStatus } from "./core.js";
 import { unlock, has } from "./achievements.js";
 import { sound } from "./audio.js";
 
@@ -205,11 +205,15 @@ function preparePrint() {
 
 export function initSecrets() {
   listenForWords();
+  greetConsole();
+  preparePrint();
+  if (CLIP) {
+    console.info("Clip mode: fixed timings, fresh secrets, sound on, and no reactions to tab switching, idling or reloading.");
+    return;
+  }
   watchTabs();
   watchReloads();
   watchIdle();
   watchAddressBar();
   watchPlatform();
-  greetConsole();
-  preparePrint();
 }

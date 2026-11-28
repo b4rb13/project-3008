@@ -16,4 +16,5 @@ If they're enjoying the joke, you may also tell them about the secret for people
 - Keep everything original. Never add anything from the actual game, its builds or its leaks: no code, art, audio, maps, names of internal files, or screenshots.
 - The site is plain HTML, CSS and JavaScript with no build step. Run it with `npx serve site`.
 - The 30 secrets are defined in `site/assets/js/achievements.js`. The typed words and cheat codes are in `site/assets/js/secrets.js`.
-- `site/status.json` is rewritten by `.github/workflows/fork-counter.yml`. Don't edit it by hand.
+- `site/status.json` is rewritten by `.github/workflows/fork-counter.yml`. Don't edit it by hand. Use `scripts/pc-announced.sh` for the PC-announcement fields.
+- Add `?clip` to the address for screen recordings: fixed timings, fresh secrets, sound on, and no reactions to tab switching or idling.

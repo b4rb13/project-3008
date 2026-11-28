@@ -13,6 +13,12 @@ export const scaled = (ms) => ms / TIMESCALE;
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms / TIMESCALE));
 export const clock = () => performance.now() * TIMESCALE;
 
+/* ---------- Clip mode ----------
+   Add ?clip to the address for recording: fixed timings, fresh secrets,
+   sound on, and no reactions to things the recording setup does by itself
+   (switching apps, idling, reloading). */
+export const CLIP = new URLSearchParams(location.search).has("clip");
+
 export function formatDuration(ms, { long = false } = {}) {
   const total = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(total / 3600);
@@ -30,7 +36,7 @@ export function formatDuration(ms, { long = false } = {}) {
    status.json is rewritten by a GitHub Action as the fork count grows.
    It's the only file this page ever fetches, and it lives right here. */
 
-const STATUS_DEFAULTS = { fps: 5, forks: null, goal: 3008, stars: null };
+const STATUS_DEFAULTS = { fps: 5, forks: null, goal: 3008, stars: null, pcAnnounced: false, pcReleaseDate: null, pcReleaseLabel: null };
 let statusPromise;
 export function getStatus() {
   statusPromise ??= fetch("/status.json", { cache: "no-store" })

@@ -69,6 +69,12 @@
 .hero-body p { margin: 0 0 10px; max-width: 52ch; }
 .hero-body .push { margin-top: auto; padding-top: 8px; }
 .quiet { color: #555; font-size: 12.5px; }
+.news {
+  padding: 7px 10px;
+  background: var(--balloon);
+  border: 1px solid var(--ink);
+  font-size: 12.5px;
+}
 
 /* Interior pages: white header band */
 .page-head {

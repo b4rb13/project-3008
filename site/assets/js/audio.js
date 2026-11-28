@@ -8,6 +8,7 @@ let ctx = null;
 let master = null;
 let noiseBuffer = null;
 let muted = (() => {
+  if (new URLSearchParams(location.search).has("clip")) return false;
   try { return localStorage.getItem(KEY) === "1"; } catch { return false; }
 })();
 

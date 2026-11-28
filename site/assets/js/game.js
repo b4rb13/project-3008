@@ -2,7 +2,7 @@
 // authentic input lag and a crash at the 30-second mark.
 // Everything here is original pixel art drawn with fillRect. No assets.
 
-import { scaled, sleep } from "./core.js";
+import { scaled, sleep, CLIP } from "./core.js";
 import { unlock } from "./achievements.js";
 import { openDialog } from "./desktop.js";
 import { sound, startEngine, setEngine, holdEngine, stopEngine, crashLoop } from "./audio.js";
@@ -11,7 +11,7 @@ const W = 320;
 const H = 180;
 const CAR_X = 84;
 const INPUT_LAG = 600;
-const CRASH_AFTER = 30_000;
+const CRASH_AFTER = CLIP ? 15_000 : 30_000;
 
 const SKY = ["#0b1d4d", "#132a63", "#1d3f7a", "#2d5a8e", "#4b7da3", "#7fa5b3", "#d9a066", "#f0b56c"];
 const SKYLINE = [[10, 18], [12, 26], [8, 12], [14, 34], [10, 22], [9, 15], [12, 28], [11, 20], [16, 40], [10, 16], [13, 24], [9, 30]];
@@ -323,7 +323,7 @@ export function runGame({ fps }) {
         holdEngine(true);
         sound("stutter");
         stutterUntil = now + 1400;
-        nextStutter = now + scaled(7000 + Math.random() * 4000) + 1400;
+        nextStutter = now + scaled(CLIP ? 6000 : 7000 + Math.random() * 4000) + 1400;
         shaderNo += 1 + Math.floor(Math.random() * 3);
         hud.stutter.textContent = `Compiling shader ${shaderNo} of 48,213…`;
         hud.stutter.hidden = false;
@@ -350,7 +350,7 @@ export function runGame({ fps }) {
       root.classList.remove("crashed");
       const now = performance.now();
       crashAt = now + scaled(CRASH_AFTER);
-      nextStutter = now + scaled(6000);
+      nextStutter = now + scaled(CLIP ? 5000 : 6000);
       stutterUntil = 0;
       lastReal = now;
       acc = interval;
@@ -423,7 +423,7 @@ export function runGame({ fps }) {
 
       let n = 1;
       const t0 = performance.now();
-      while (!skipped && performance.now() - t0 < scaled(4200)) {
+      while (!skipped && performance.now() - t0 < scaled(CLIP ? 2500 : 4200)) {
         if (Math.random() < 0.35) n++;
         countEl.textContent = `${n} / 48,213`;
         await sleep(120);

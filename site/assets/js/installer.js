@@ -1,7 +1,7 @@
 // Project 3008: the setup wizard.
 // Six pages, one progress bar, and a reaction for everything in between.
 
-import { ICONS, sleep, scaled, clock, formatDuration, say } from "./core.js";
+import { ICONS, CLIP, sleep, scaled, clock, formatDuration, say } from "./core.js";
 import { unlock, count, TOTAL } from "./achievements.js";
 import { registerWindow, openDialog, openSecrets, shake, setTaskLabel } from "./desktop.js";
 import { runGame } from "./game.js";
@@ -134,7 +134,10 @@ function judgeFile(file, fps) {
 
 /* ---------- The wizard ---------- */
 
-export function initInstaller({ fps }) {
+export function initInstaller({ fps, status = {} }) {
+  const announced = Boolean(status.pcAnnounced);
+  const pcDate = status.pcReleaseDate ? Date.parse(`${status.pcReleaseDate}T00:00:00Z`) : NaN;
+  const countdownTo = announced && Number.isFinite(pcDate) ? pcDate : FALL_2027;
   const win = document.getElementById("installer");
   const $ = (sel, root = win) => root.querySelector(sel);
   const pages = Object.fromEntries(STEPS.map((s) => [s, $(`[data-step="${s}"]`)]));
@@ -419,7 +422,9 @@ export function initInstaller({ fps }) {
       let li = 0;
       while (p < 99) {
         let inc, wait;
-        if (p < 30) { inc = 1 + Math.random() * 2; wait = 160; }
+        if (CLIP) {
+          [inc, wait] = p < 30 ? [2, 140] : p < 62 ? [1.6, 200] : p < 90 ? [2.5, 130] : [0.5, 300];
+        } else if (p < 30) { inc = 1 + Math.random() * 2; wait = 160; }
         else if (p < 62) { inc = 0.5 + Math.random() * 1.5; wait = Math.random() < 0.08 ? 1400 : 260; }
         else if (p < 90) { inc = 1 + Math.random() * 2.5; wait = 150; }
         else { inc = 0.3 + Math.random() * 0.6; wait = 380; }
@@ -442,24 +447,33 @@ export function initInstaller({ fps }) {
       openDialog({
         title: "Project 3008 Setup",
         icon: "warn",
-        text: [
-          "Out of respect for the source material, the final 1% has been delayed to Fall 2027.",
-          "We know many of you were looking forward to the last 1%. Thank you for your patience.",
-        ],
+        text: announced
+          ? [
+            "The official PC version has been announced. Out of respect for it, our final 1% is now 100% obsolete.",
+            "We know many of you were looking forward to the last 1%. So were we. Thank you for your patience.",
+          ]
+          : [
+            "Out of respect for the source material, the final 1% has been delayed to Fall 2027.",
+            "We know many of you were looking forward to the last 1%. Thank you for your patience.",
+          ],
         buttons: [
-          { label: "Wait for Fall 2027", isDefault: true, onClick(d) { d.close(); showWaiting(); } },
+          { label: announced ? "Wait anyway" : "Wait for Fall 2027", isDefault: true, onClick(d) { d.close(); showWaiting(); } },
           { label: "Launch anyway", onClick(d) { d.close(); launch(); } },
         ],
         onClose(d) { d.close(); showWaiting(); },
       });
-      setTimeout(() => unlock("delay", "The final 1%, delayed. You knew this was coming. Everyone knew this was coming."), 1500);
+      setTimeout(() => unlock("delay", announced
+        ? "The final 1%, made obsolete by the real thing. Honestly, the best possible ending."
+        : "The final 1%, delayed. You knew this was coming. Everyone knew this was coming."), 1500);
     }
 
     function showWaiting() {
       log.hidden = true;
       waiting.hidden = false;
-      action.textContent = "Waiting for Fall 2027…";
-      tip.textContent = "Tip: you can launch at 99%. Rockstar would never. We would.";
+      action.textContent = countdownTo === FALL_2027 ? "Waiting for Fall 2027…" : "Waiting for the official PC version…";
+      tip.textContent = announced
+        ? "Tip: the official PC version is coming. You can still launch ours at 99%. It's worse."
+        : "Tip: you can launch at 99%. Rockstar would never. We would.";
       startHoldMusic();
       nowPlaying();
       tickWaiting();
@@ -467,9 +481,9 @@ export function initInstaller({ fps }) {
     }
 
     function tickWaiting() {
-      const left = Math.max(0, FALL_2027 - Date.now());
+      const left = Math.max(0, countdownTo - Date.now());
       const days = Math.floor(left / 86_400_000);
-      $(".countdown", page).textContent = `${days} days, ${formatDuration(left % 86_400_000)}`;
+      $(".countdown", page).textContent = left > 0 ? `${days} days, ${formatDuration(left % 86_400_000)}` : "It's out. Go play it. Seriously.";
       const waited = clock() - state.waitStart;
       $(".waited", page).textContent = `You've been waiting at 99% for ${formatDuration(waited)}.`;
       if (waited >= 600_000) {
@@ -499,7 +513,7 @@ export function initInstaller({ fps }) {
 
   const result = () => {
     const start = Number(sessionStorage.getItem("p3008.start")) || performance.timeOrigin;
-    return { waited: Date.now() - start, found: count(), total: TOTAL, fps };
+    return { waited: Date.now() - start, found: count(), total: TOTAL, fps, pcAnnounced: announced };
   };
 
   function fillResults() {
@@ -530,6 +544,18 @@ export function initInstaller({ fps }) {
         { label: "Start over", onClick(d) { d.close(); sessionStorage.removeItem("p3008.start"); location.assign(location.pathname); } },
       ],
     });
+  }
+
+  // The day the real thing is announced
+  if (announced) {
+    const when = status.pcReleaseLabel || (Number.isFinite(pcDate)
+      ? new Date(pcDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+      : "");
+    const news = $(".news");
+    news.textContent = `Update: the official PC version has been announced${when ? ` for ${when}` : ""}. Project 3008 remains unofficial, unnecessary and ${fps} FPS.`;
+    news.hidden = false;
+    if (Number.isFinite(pcDate)) $(".countdown-label").textContent = "The official PC version arrives in";
+    setTimeout(() => say("The official PC version has been announced. Project 3008 is now 100% obsolete. Installing anyway is encouraged.", { title: "News" }), 1500);
   }
 
   show("welcome");

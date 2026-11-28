@@ -1,7 +1,7 @@
 // The 30 secrets. Ten are listed publicly; twenty are hidden.
 // Reading this file to find them all is allowed. It's also a little sad.
 
-import { balloon, say } from "./core.js";
+import { balloon, say, CLIP } from "./core.js";
 
 export const ACHIEVEMENTS = [
   // Listed
@@ -52,9 +52,10 @@ function load() {
   }
 }
 
-const state = load();
+const state = CLIP ? new Set() : load();
 
 function save() {
+  if (CLIP) return;
   try {
     localStorage.setItem(KEY, JSON.stringify([...state]));
   } catch {

@@ -3,5 +3,8 @@
   "forks": 0,
   "stars": 0,
   "goal": 3008,
-  "updated": null
+  "updated": null,
+  "pcAnnounced": false,
+  "pcReleaseDate": null,
+  "pcReleaseLabel": null
 }
